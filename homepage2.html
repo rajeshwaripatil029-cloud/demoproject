@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CivicEye – Smart Citizen & City Management</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fa;
+        }
+
+        /* ── Navbar ── */
+        .navbar {
+            background: #0f172a;
+            padding: 0 2rem;
+            height: 72px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff !important;
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .navbar-brand i {
+            color: #38bdf8;
+            font-size: 1.6rem;
+        }
+
+        .navbar-toggler {
+            border: 1.5px solid #38bdf8;
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        .navbar-nav .nav-link {
+            color: #cbd5e1 !important;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 0.4rem 0.75rem !important;
+            transition: color 0.2s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #38bdf8 !important;
+        }
+
+        .btn-emergency {
+            background: #ef4444;
+            color: #fff;
+            border-radius: 30px;
+            padding: 8px 18px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-emergency:hover {
+            background: #f7aaaa;
+            color: #fff;
+        }
+
+        .btn-login {
+            background: #890abb;
+            color: #fff;
+            border-radius: 30px;
+            padding: 8px 18px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-login:hover {
+            background: #e072e1;
+            color: #fff;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, .62), rgba(0, 0, 0, .62)), url('blue.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 60px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 8vw, 5.5rem);
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -1px;
+        }
+
+        .hero h2 {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            color: #38bdf8;
+            font-weight: 600;
+            margin-top: 14px;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: #e2e8f0;
+            margin-top: 14px;
+        }
+
+        .hero .btn-hero-primary {
+            background: #10b981;
+            color: #fff;
+            border-radius: 30px;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.2s;
+            display: inline-block;
+            margin: 8px;
+        }
+
+        .hero .btn-hero-primary:hover {
+            background: #8a73e7;
+            transform: translateY(-2px);
+            border: solid 1px;
+
+        }
+
+        .hero .btn-hero-secondary {
+            background: #fafbf9;
+            color: #0f172a;
+            border-radius: 30px;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.2s;
+            display: inline-block;
+            margin: 8px;
+        }
+
+        .hero .btn-hero-secondary:hover {
+            background: #d6965a;
+            transform: translateY(-2px);
+        }
+
+        /* ── Section headings ── */
+        .section-title {
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: #64748b;
+            font-size: 1rem;
+            margin-bottom: 48px;
+        }
+
+
+        /* ── Cards ── */
+        .civic-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px 22px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .07);
+            height: 100%;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            border: 1.5px solid transparent;
+        }
+
+        .civic-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 32px rgba(56, 189, 248, .2);
+            border-color: #38bdf8;
+            background-color: rgb(191, 207, 236);
+        }
+
+        .civic-card .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 14px;
+        }
+
+        .civic-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .civic-card p {
+            font-size: 0.92rem;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* ── Steps ── */
+        .step-card {
+            background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+            color: #fff;
+            border-radius: 16px;
+            padding: 28px 16px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 4px 16px rgba(14, 165, 233, .3);
+            transition: transform 0.25s ease;
+            height: 100%;
+        }
+
+        .step-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .step-card .step-emoji {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .step-card .step-num {
+            display: inline-block;
+            background: rgba(255, 255, 255, .25);
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            line-height: 26px;
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+        }
+
+        /* ── Sections ── */
+        .section-light {
+            background: #f5f7fa;
+            padding: 90px 0;
+        }
+
+        .section-white {
+            background: #fff;
+            padding: 90px 0;
+        }
+
+        /* ── Footer ── */
+        footer {
+            background: #020d1f;
+            padding: 36px 20px 24px;
+            text-align: center;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #0d1f47;
+            color: #fff;
+            margin: 0 6px 14px;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: background 0.25s, transform 0.25s;
+        }
+
+        .social-icons a:hover {
+            background: #e01180;
+            transform: translateY(-3px);
+        }
+
+        footer p {
+            color: #94a3b8;
+            font-size: 0.88rem;
+            margin-top: 4px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="homepage.html">
+                <i class="fa-solid fa-eye"></i> CivicEye
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="homepage2.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="issues.html">Issues</a></li>
+                    <li class="nav-item"><a class="nav-link" href="community.html">Community</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">AI Hub</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+                    <a href="#" class="btn-emergency">🚨 Emergency</a>
+                    <a href="Login.html" class="btn-login">Login</a>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+
+
+    
+    <section class="hero">
+        <div>
+            <h1>CivicEye</h1>
+            <h2>AI‑Powered Smart Citizen &amp; City Management Platform</h2>
+            <p>See a Problem. Snap It. Solve It.</p>
+            <div class="mt-4">
+                <a href="#" class="btn-hero-primary">📋 Report Issue</a>
+                <a href="#" class="btn-hero-secondary">🔍 Explore Platform</a>
+            </div>
+        </div>
+    </section>
+
+
+    
+    <section class="section-white">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Problems We Solve</h2>
+                <p class="section-subtitle">CivicEye helps citizens report everyday urban issues in seconds.</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-sm-6 col-lg-3">
+                    <div class="civic-card">
+                        <div class="card-icon">🚧</div>
+                        <h3>Potholes</h3>
+                        <p>Damaged roads causing accidents and vehicle damage across the city.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="civic-card">
+                        <div class="card-icon">🗑️</div>
+                        <h3>Garbage</h3>
+                        <p>Overflowing waste creating serious health hazards for residents.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="civic-card">
+                        <div class="card-icon">💡</div>
+                        <h3>Streetlights</h3>
+                        <p>Broken lights reducing visibility and public safety at night.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="civic-card">
+                        <div class="card-icon">💧</div>
+                        <h3>Water Leaks</h3>
+                        <p>Leakages wasting valuable resources and damaging infrastructure.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    
+    <section class="section-light">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">How CivicEye Works</h2>
+                <p class="section-subtitle">Five simple steps from spotting an issue to getting it fixed.</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-6 col-sm-4 col-lg-2">
+                    <div class="step-card">
+                        <span class="step-num">1</span>
+                        <span class="step-emoji">📸</span>
+                        Snap Photo
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-2">
+                    <div class="step-card">
+                        <span class="step-num">2</span>
+                        <span class="step-emoji">🤖</span>
+                        AI Detects
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-2">
+                    <div class="step-card">
+                        <span class="step-num">3</span>
+                        <span class="step-emoji">📍</span>
+                        GPS Location
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-2">
+                    <div class="step-card">
+                        <span class="step-num">4</span>
+                        <span class="step-emoji">🏢</span>
+                        Dept. Routing
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-2">
+                    <div class="step-card">
+                        <span class="step-num">5</span>
+                        <span class="step-emoji">📊</span>
+                        Track Progress
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    
+    <section class="section-white">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Our User Modules</h2>
+                <p class="section-subtitle">A role for every stakeholder in civic management.</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-sm-6 col-lg-3">
+                    <div class="civic-card">
+                        <div class="card-icon">👤</div>
+                        <h3>Citizen</h3>
+                        <p>Report issues, upload photos, and track your complaint in real time.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="civic-card">
+                        <div class="card-icon">🛡️</div>
+                        <h3>Officer</h3>
+                        <p>Manage and resolve assigned issues efficiently with a smart dashboard.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="civic-card">
+                        <div class="card-icon">⚙️</div>
+                        <h3>Admin</h3>
+                        <p>Monitor city-wide analytics and oversee all departments and reports.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="civic-card">
+                        <div class="card-icon">🤝</div>
+                        <h3>Community</h3>
+                        <p>Verify and upvote civic problems to prioritise the most critical issues.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    
+    <footer>
+        <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+        <p>© 2026 CivicEye. All Rights Reserved.</p>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

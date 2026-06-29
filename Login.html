@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicEye Registration</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <style>
+            *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f8fc;
+}
+
+/* NAVBAR */
+
+.navbar{
+    width:100%;
+    height:80px;
+    background:#0f172a;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:0 50px;
+
+    position:fixed;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo i{
+    color:#38bdf8;
+    font-size:32px;
+}
+
+.logo h2{
+    color:white;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#38bdf8;
+}
+
+.nav-btns{
+    display:flex;
+    gap:10px;
+}
+
+.emergency-btn{
+    text-decoration:none;
+    color:white;
+    background:#ef4444;
+    padding:10px 18px;
+    border-radius:25px;
+}
+
+.login-btn{
+    text-decoration:none;
+    color:white;
+    background:#38bdf8;
+    padding:10px 18px;
+    border-radius:25px;
+}
+
+.emergency-btn:hover{
+    background:#dc2626;
+}
+
+.login-btn:hover{
+    background:#0284c7;
+}
+
+/* REGISTRATION SECTION */
+
+.register-section{
+
+    min-height:100vh;
+
+    padding:120px 8% 50px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:60px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #eef5fb,
+    #d7ebfb
+    );
+}
+
+/* LEFT SIDE */
+
+.left-side{
+    flex:1;
+}
+
+.left-side h1{
+    font-size:55px;
+    color:#0f172a;
+    margin-bottom:15px;
+}
+
+.left-side h2{
+    color:#0284c7;
+    margin-bottom:20px;
+}
+
+.left-side p{
+    font-size:18px;
+    line-height:1.8;
+    color:#555;
+    max-width:550px;
+}
+
+.left-side img{
+    width:100%;
+    max-width:550px;
+    margin-top:30px;
+}
+
+/* RIGHT SIDE */
+
+.right-side{
+    flex:1;
+
+    display:flex;
+    justify-content:center;
+}
+
+/* FORM */
+
+.register-form{
+
+    width:100%;
+    max-width:500px;
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,0.12);
+}
+
+.register-form h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#0f172a;
+}
+
+.register-form input,
+.register-form select{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-bottom:15px;
+
+    border:1px solid #dcdcdc;
+
+    border-radius:10px;
+
+    font-size:15px;
+}
+
+.register-form label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+    color:#0f172a;
+}
+
+.register-form input:focus,
+.register-form select:focus{
+    outline:none;
+    border-color:#38bdf8;
+}
+
+.register-form button{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#38bdf8;
+
+    color:white;
+
+    font-size:16px;
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+.register-form button:hover{
+    background:#0284c7;
+}
+
+.register-form p{
+    margin-top:15px;
+    text-align:center;
+}
+
+.register-form a{
+    text-decoration:none;
+    color:#0284c7;
+    font-weight:bold;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+
+    .register-section{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .left-side{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+    .left-side img{
+        max-width:350px;
+    }
+}
+        </style>
+</head>
+
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-eye"></i>
+            <h2>CivicEye</h2>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="homepage2.html">Home</a></li>
+            <li><a href="issues.html">Issues</a></li>
+            <li><a href="community.html">Community</a></li>
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="#">AI Hub</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+
+        <div class="nav-btns">
+            <a href="#" class="emergency-btn">🚨 Emergency</a>
+            <a href="Login.html" class="login-btn">Login</a>
+        </div>
+
+    </nav>
+
+    <!-- REGISTRATION SECTION -->
+
+    <section class="register-section">
+
+        <div class="left-side">
+
+            <h1>Join CivicEye</h1>
+
+            <h2>Become a Smart Citizen</h2>
+
+            <p>
+                CivicEye helps citizens report civic issues,
+                track complaints, collaborate with communities
+                and build cleaner, safer and smarter cities.
+            </p>
+
+            <img src="smcity.jpg" alt="Smart City">
+
+        </div>
+
+        <div class="right-side">
+
+            <form class="register-form">
+
+                <h2>Create Account</h2>
+
+                <input type="text" placeholder="Full Name" required>
+
+                <input type="email" placeholder="Email Address" required>
+
+                <input type="tel" placeholder="Mobile Number" required>
+
+                <input type="text" placeholder="Aadhaar Number" maxlength="12" required>
+
+                <label>Upload Aadhaar Card</label>
+
+                <input type="file" required>
+
+                <select required>
+                    <option>Select User Type</option>
+                    <option>Citizen</option>
+                    <option>Municipal Officer</option>
+                    <option>Community Volunteer</option>
+                </select>
+
+                <input type="password" placeholder="Password" required>
+
+                <input type="password" placeholder="Confirm Password" required>
+
+                <button type="submit">
+                    Register Now
+                </button>
+
+                <p>
+                    Already have an account?
+                    <a href="Login.html">Login</a>
+                </p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>
